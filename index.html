@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kristie Leung | Portfolio</title>
+  <style>
+    :root {
+      --blue-900: #0b2340;
+      --blue-800: #123c66;
+      --blue-700: #1d568d;
+      --blue-600: #2d6fb2;
+      --blue-500: #4d8ec6;
+      --blue-100: #edf5ff;
+      --blue-50: #f8fbff;
+      --ink: #18314d;
+      --muted: #5d7285;
+      --line: rgba(18, 60, 102, 0.12);
+      --panel: rgba(255, 255, 255, 0.9);
+      --shadow: 0 18px 45px rgba(18, 60, 102, 0.08);
+      --radius: 22px;
+      --container: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #edf5ff 0%, #f7faff 32%, #f2f5fa 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.85);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.2rem;
+    }
+
+    .brand {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-800);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.5rem 0.8rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--blue-100);
+      color: var(--blue-900);
+      outline: none;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 2rem 1.2rem 4rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-900));
+      color: white;
+      border-radius: 28px;
+      padding: 2.2rem 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-shell {
+      flex-shrink: 0;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.14);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+    }
+
+    .profile-initials {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: white;
+    }
+
+    .profile-initials[hidden] { display: none; }
+
+    .card .link-note {
+      display: inline-block;
+      margin-top: 0.7rem;
+      color: var(--blue-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .hero-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #dfeeff;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.06em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 640px;
+      font-size: 1.06rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    .section {
+      margin-top: 2.2rem;
+      scroll-margin-top: 5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--blue-900);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+
+    .rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(29, 86, 141, 0.35), rgba(29, 86, 141, 0.04));
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 44px rgba(18, 60, 102, 0.12);
+    }
+
+    .card a {
+      display: block;
+      height: 100%;
+      padding: 1.2rem 1.15rem;
+    }
+
+    .card-tag {
+      display: inline-block;
+      border-radius: 999px;
+      background: var(--blue-100);
+      color: var(--blue-800);
+      padding: 0.38rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      color: var(--blue-900);
+      letter-spacing: -0.03em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .summary {
+      margin-top: 0.7rem;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .detail {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.2rem;
+    }
+
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .detail h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--blue-800);
+    }
+
+    .detail .sub {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .detail .location {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--blue-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    ul {
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--ink);
+    }
+
+    li + li {
+      margin-top: 0.45rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: var(--blue-100);
+      color: var(--blue-800);
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      padding: 0.45rem 0.7rem;
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links { justify-content: flex-start; }
+
+      .hero { padding: 1.6rem 1.2rem; }
+      .hero-links { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <div class="brand">Kristie Leung</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#portfolio">Gen AI Portfolio</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#languages">Languages</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Portfolio introduction">
+      <div class="hero-inner">
+        <div class="profile-shell" aria-label="Kristie Leung profile photo">
+          <img class="profile-photo" src="./profile.jpg" alt="Kristie Leung profile photo" onerror="this.remove(); document.querySelector('.profile-initials').hidden = false;" />
+          <span class="profile-initials" hidden>KL</span>
+        </div>
+        <div class="hero-copy">
+          <div class="eyebrow">Strategy • Retail • Growth</div>
+          <h1>Kristie Leung</h1>
+          <p class="subtitle">Strategic thinker with experience across consulting, brand strategy, and cross-functional leadership. I bring a calm, analytical approach to growth, portfolio decisions, and execution across consumer and retail businesses.</p>
+        </div>
+        <div class="hero-links">
+          <a class="pill" href="https://www.linkedin.com/in/muk-wun-kristie-leung?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="pill" href="https://github.com/lkristie27" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <div class="section-head">
+        <h2>Experience Overview</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="detail-grid">
+        <article class="detail">
+          <div class="detail-head">
+            <h3>Strategic, consumer-focused, and commercially sharp</h3>
+          </div>
+          <p class="summary">I bring a blend of consulting rigour, retail strategy expertise, and executive-level communication to complex commercial decisions. My work spans brand portfolio strategy, market growth, category reviews, and execution across cross-functional teams.</p>
+          <ul>
+            <li>Strategy and growth advisory across consumer, retail, and luxury businesses.</li>
+            <li>Hands-on business analysis, market sizing, pricing, and portfolio optimisation.</li>
+            <li>Cross-functional leadership with senior stakeholders, from C-suite to regional teams.</li>
+            <li>Brand and commercial thinking grounded in clear execution and measurable impact.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section">
+      <div class="section-head">
+        <h2>Gen AI Portfolio</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <p class="summary" style="margin-top:0;">Tools and experiments I built with AI agents in Generative AI for Business at Columbia, Fall 2026.</p>
+      <div class="gallery">
+        <article class="card">
+          <a href="https://github.com/lkristie27/mba-copilot" target="_blank" rel="noreferrer">
+            <div class="card-tag">RAG app</div>
+            <h3>MBA Copilot</h3>
+            <p class="summary">A study assistant that answers from 400+ of my CBS course files, with sources. I added an exam prep mode (practice test and answer key) and a deadline tracker that exports due dates to my phone calendar with reminders.</p>
+            <span class="link-note">View code on GitHub →</span>
+          </a>
+        </article>
+        <article class="card">
+          <div style="padding: 1.2rem 1.15rem;">
+            <div class="card-tag">Bias study</div>
+            <h3>Break GPT: salary advice</h3>
+            <p class="summary">Tested through the OpenAI API whether GPT advises women to accept an offer without negotiating more often than men with identical profiles. Across 216 prompts it picked the woman 51% of the time and the man 6%, and the option's position mattered almost as much, a reminder to test prompt design before trusting AI advice tools.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div style="padding: 1.2rem 1.15rem;">
+            <div class="card-tag">Claude skill</div>
+            <h3>My writing style</h3>
+            <p class="summary">A skill that drafts emails in my own voice, built from about 70 of my sent emails and refined through blind tests against replies I had actually sent.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div style="padding: 1.2rem 1.15rem;">
+            <div class="card-tag">Agent tool</div>
+            <h3>Job hunt tool</h3>
+            <p class="summary">An agent that reads my CV and job postings, shortlists roles with a fit rationale, and drafts cover letters, checking each posting's experience requirements first.</p>
+          </div>
+        </article>
+        <article class="card">
+          <a href="https://github.com/lkristie27/decision-extractor" target="_blank" rel="noreferrer">
+            <div class="card-tag">Tool</div>
+            <h3>Decision Extractor</h3>
+            <p class="summary">Drop in meeting notes and get the decisions out.</p>
+            <span class="link-note">View on GitHub →</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="section-head">
+        <h2>Education</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="gallery">
+        <article class="card">
+          <a href="#edu-cbs">
+            <div class="card-tag">Current</div>
+            <h3>Columbia Business School</h3>
+            <p class="meta">MBA, Class of 2027</p>
+            <p class="summary">MBA candidate, New York.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#edu-bath">
+            <div class="card-tag">Study</div>
+            <h3>University of Bath</h3>
+            <p class="meta">2017–2021</p>
+            <p class="summary">BSc (Hons) Management with Marketing — Graduated 1st of the cohort, average 72%.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#edu-montaigne">
+            <div class="card-tag">Study</div>
+            <h3>Lycée Montaigne</h3>
+            <p class="meta">2016–2017</p>
+            <p class="summary">Classes Préparatoires ECS, Paris.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#edu-pekin">
+            <div class="card-tag">Study</div>
+            <h3>Lycée Français International de Pékin</h3>
+            <p class="meta">2003–2016</p>
+            <p class="summary">French Baccalaureate, Scientific — Highest Distinction (17/20).</p>
+          </a>
+        </article>
+      </div>
+
+      <div class="detail-grid" style="margin-top: 1rem;">
+        <article id="edu-cbs" class="detail">
+          <div class="detail-head">
+            <h3>Columbia Business School</h3>
+            <span class="sub">Class of 2027</span>
+          </div>
+          <span class="location">Master of Business Administration (MBA), New York</span>
+        </article>
+        <article id="edu-bath" class="detail">
+          <div class="detail-head">
+            <h3>University of Bath</h3>
+            <span class="sub">2017–2021</span>
+          </div>
+          <span class="location">BSc (Hons) Management with Marketing</span>
+          <p class="summary">Graduated 1st of the cohort, average of 72%.</p>
+        </article>
+        <article id="edu-montaigne" class="detail">
+          <div class="detail-head">
+            <h3>Lycée Montaigne</h3>
+            <span class="sub">2016–2017</span>
+          </div>
+          <span class="location">Classes Préparatoires ECS, Paris</span>
+        </article>
+        <article id="edu-pekin" class="detail">
+          <div class="detail-head">
+            <h3>Lycée Français International de Pékin</h3>
+            <span class="sub">2003–2016</span>
+          </div>
+          <span class="location">French Baccalaureate, Scientific</span>
+          <p class="summary">Highest Distinction (17/20).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="section-head">
+        <h2>Professional Experience</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="gallery">
+        <article class="card">
+          <a href="#loewe">
+            <div class="card-tag">Luxury</div>
+            <h3>Loewe</h3>
+            <p class="meta">Oct 2024 – Oct 2025</p>
+            <p class="summary">Strategy Associate in the President &amp; CEO’s Office, Madrid.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#mckinsey">
+            <div class="card-tag">Consulting</div>
+            <h3>McKinsey &amp; Company</h3>
+            <p class="meta">May 2022 – Sep 2024</p>
+            <p class="summary">Business Analyst focused on consumer and retail strategy.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#pwc">
+            <div class="card-tag">Strategy</div>
+            <h3>Strategy &amp; Deals</h3>
+            <p class="meta">Jun 2021 – Mar 2022</p>
+            <p class="summary">Associate in retail and consumer sector, London.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#axa">
+            <div class="card-tag">Brand</div>
+            <h3>AXA Investment Managers</h3>
+            <p class="meta">Jul 2019 – Aug 2020</p>
+            <p class="summary">Global Brand and Advertising Intern.</p>
+          </a>
+        </article>
+      </div>
+
+      <div class="detail-grid" style="margin-top: 1rem;">
+        <article id="loewe" class="detail">
+          <div class="detail-head">
+            <h3>Strategy Associate</h3>
+            <span class="sub">Oct 2024 – Oct 2025</span>
+          </div>
+          <span class="location">Loewe, President &amp; CEO’s Office, Madrid</span>
+          <ul>
+            <li>Led cross-functional projects to deliver on the company’s strategic priorities in close collaboration with the C-suite and team members across regions and functions.</li>
+            <li>Conducted business reviews of the brand’s largest growth category and presented recommendations to the CEO to drive strategic direction and implementation.</li>
+            <li>Designed and led a workshop with C-suite and regional heads to define a roadmap for integrating Loewe’s cultural values across the company.</li>
+          </ul>
+        </article>
+
+        <article id="mckinsey" class="detail">
+          <div class="detail-head">
+            <h3>Business Analyst</h3>
+            <span class="sub">May 2022 – Sep 2024</span>
+          </div>
+          <span class="location">McKinsey &amp; Company, London</span>
+          <ul>
+            <li>Advised the CEO and board of a multinational corporation on redesigning its brand portfolio and delivery strategies for sustainable market growth.</li>
+            <li>Optimised a retailer’s promotion strategy by building a dynamic pricing pilot based on customer price elasticity and competitor pricing.</li>
+            <li>Improved profitability by optimising the product portfolio in ~15 countries and modelled future market profit pools to recommend variety and package size changes.</li>
+            <li>Developed strategy design principles for a new business and built an implementation plan for the Group CEO.</li>
+          </ul>
+        </article>
+
+        <article id="pwc" class="detail">
+          <div class="detail-head">
+            <h3>Associate of Retail and Consumer Sector</h3>
+            <span class="sub">Jun 2021 – Mar 2022</span>
+          </div>
+          <span class="location">Strategy &amp; Deals (Part of PwC), London</span>
+          <ul>
+            <li>Advised investors on businesses’ strategy, portfolio mix, and market outlook to evaluate company potential.</li>
+            <li>Assessed market entry potential by analysing target markets and building models to evaluate city attractiveness and addressable market size.</li>
+          </ul>
+        </article>
+
+        <article id="axa" class="detail">
+          <div class="detail-head">
+            <h3>Global Brand and Advertising Intern</h3>
+            <span class="sub">Placement year: Jul 2019 – Aug 2020</span>
+          </div>
+          <span class="location">AXA Investment Managers, London</span>
+          <ul>
+            <li>Managed global campaigns from strategy to delivery across agencies and internal stakeholders.</li>
+            <li>Supported the launch of the largest campaign in Asia and the introduction of pay-per-click, increasing website visits by 130%.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="leadership" class="section">
+      <div class="section-head">
+        <h2>Leadership &amp; Entrepreneurial Experience</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="gallery">
+        <article class="card">
+          <a href="#180dc-partnerships">
+            <div class="card-tag">Leadership</div>
+            <h3>180 Degrees Consulting</h3>
+            <p class="meta">Jun 2020 – May 2022</p>
+            <p class="summary">Partnerships Director &amp; Global Business Development Lead.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#summit">
+            <div class="card-tag">Event</div>
+            <h3>180DC European Summit</h3>
+            <p class="meta">Nov 2020 – Mar 2021</p>
+            <p class="summary">Co-founder and organiser of a cross-regional student summit.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#brave-shave">
+            <div class="card-tag">Fundraising</div>
+            <h3>Brave the Shave</h3>
+            <p class="meta">Feb 2020 – Jul 2020</p>
+            <p class="summary">Campaign fundraising for Macmillan Cancer Support.</p>
+          </a>
+        </article>
+        <article class="card">
+          <a href="#walkthechat">
+            <div class="card-tag">Writing</div>
+            <h3>Walkthechat</h3>
+            <p class="meta">Jun 2018 – Feb 2019</p>
+            <p class="summary">Copywriter for a digital marketing startup.</p>
+          </a>
+        </article>
+      </div>
+
+      <div class="detail-grid" style="margin-top: 1rem;">
+        <article id="180dc-partnerships" class="detail">
+          <div class="detail-head">
+            <h3>Partnerships Director &amp; Global Business Development Lead</h3>
+            <span class="sub">Jun 2020 – May 2022</span>
+          </div>
+          <span class="location">180 Degrees Consulting, University of Bath</span>
+          <ul>
+            <li>Pitched to professional firms and negotiated financial sponsorships.</li>
+            <li>Recruited and managed over 50 students to deliver 8 projects across 5 continents.</li>
+            <li>Led client relationships in the Americas and signed contributions that accounted for 35% of total team revenue within the first quarter.</li>
+          </ul>
+        </article>
+
+        <article id="summit" class="detail">
+          <div class="detail-head">
+            <h3>Co-founder</h3>
+            <span class="sub">Nov 2020 – Mar 2021</span>
+          </div>
+          <span class="location">180DC European Summit, 180 Degrees Consulting, Bath</span>
+          <ul>
+            <li>Designed and delivered a cross-regional summit for students with 10+ workshops, networking events, and 500+ attendees across 15 countries.</li>
+            <li>Led 20+ people across Europe to organise the event and secured two sponsors and £2.5k in funding.</li>
+          </ul>
+        </article>
+
+        <article id="brave-shave" class="detail">
+          <div class="detail-head">
+            <h3>Fundraising Campaign Participant</h3>
+            <span class="sub">Feb 2020 – Jul 2020</span>
+          </div>
+          <span class="location">Brave the Shave Campaign, Macmillan Cancer Support</span>
+          <ul>
+            <li>Planned and launched a Brave the Shave campaign to support people affected by cancer; raised approximately £2k.</li>
+          </ul>
+        </article>
+
+        <article id="walkthechat" class="detail">
+          <div class="detail-head">
+            <h3>Copywriter</h3>
+            <span class="sub">Jun 2018 – Feb 2019</span>
+          </div>
+          <span class="location">Walkthechat, Digital Marketing Start-up, Beijing</span>
+          <ul>
+            <li>Researched, wrote, and published articles analysing tech trends in China.</li>
+            <li>Increased article views by 50% to approximately 4k views per article.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="languages" class="section">
+      <div class="section-head">
+        <h2>Languages &amp; Interests</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="detail">
+        <div class="detail-head">
+          <h3>Kristie Leung</h3>
+        </div>
+        <div class="tags" aria-label="Languages">
+          <span class="tag">Mandarin</span>
+          <span class="tag">Cantonese</span>
+          <span class="tag">French</span>
+          <span class="tag">English</span>
+        </div>
+        <ul>
+          <li>Chinese: Mandarin and Cantonese (native), French (fluent), English (fluent).</li>
+          <li>Certified Yoga teacher (Vinyasa and Rocket styles).</li>
+          <li>Completed the London Queen Elizabeth Olympic Park half marathon.</li>
+          <li>Practices kickboxing.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
